@@ -5,5 +5,11 @@ const items = await response.json()
 
 document.querySelector('#summary').textContent = `มีอุปกรณ์ ${items.length} รายการ`
 
-// CP5: ให้ AI เขียนโค้ดต่อจากบรรทัดนี้
-// แสดงอุปกรณ์แต่ละชิ้นใน <ul id="equipment-list"> พร้อมคำว่า "ว่าง" หรือ "ถูกยืม"
+const equipmentList = document.querySelector('#equipment-list')
+
+items.forEach((item) => {
+  const listItem = document.createElement('li')
+  const status = item.available ? 'ว่าง' : 'ถูกยืม'
+  listItem.textContent = `${item.name} - ${status}`
+  equipmentList.append(listItem)
+})
